@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio de Yann Sitcheu Tchouambe — Étudiant en informatique spécialisé réseaux, systèmes et virtualisation. Administration Linux/Windows, MikroTik, Proxmox, Java.">
+<meta name="author" content="Yann Sitcheu">
+<title>Yann Sitcheu — Portfolio</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f8fb;
+    --text: #1a2233;
+    --muted: #5b6779;
+    --accent: #3b5bdb;
+    --accent-soft: #e8edfb;
+    --border: #e3e8f0;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- Navigation ---- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; max-width: 960px; margin: 0 auto;
+  }
+  .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: .92rem;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 600px) { .nav-links { gap: 14px; font-size: .85rem; } }
+
+  /* ---- Hero ---- */
+  .hero { padding: 90px 0 70px; }
+  .hero .badge {
+    display: inline-block;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: .8rem; font-weight: 600;
+    padding: 5px 14px; border-radius: 30px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: 2.6rem; line-height: 1.2; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.sub {
+    color: var(--muted); font-size: 1.1rem;
+    max-width: 560px; margin-top: 16px;
+  }
+  .cta-row { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    padding: 12px 26px; border-radius: 10px;
+    font-weight: 600; font-size: .95rem;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(59,91,219,.25); }
+  .btn-ghost { border: 1.5px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---- Sections ---- */
+  section { padding: 64px 0; }
+  section.alt { background: var(--bg-soft); }
+  .section-title { font-size: 1.6rem; margin-bottom: 8px; letter-spacing: -.3px; }
+  .section-sub { color: var(--muted); margin-bottom: 34px; max-width: 600px; }
+  .accent-line {
+    width: 44px; height: 4px; background: var(--accent);
+    border-radius: 4px; margin-bottom: 18px;
+  }
+
+  /* ---- À propos ---- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+  .fact-list { list-style: none; }
+  .fact-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px dashed var(--border);
+    font-size: .95rem;
+  }
+  .fact-list .ico { color: var(--accent); font-weight: 700; }
+
+  /* ---- Compétences ---- */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+  }
+  .skill-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .skill-card:hover { box-shadow: 0 8px 24px rgba(26,34,51,.08); transform: translateY(-3px); }
+  .skill-card h3 { font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: .78rem; font-weight: 600;
+    padding: 4px 11px; border-radius: 20px;
+  }
+
+  /* ---- Projets ---- */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { box-shadow: 0 10px 28px rgba(26,34,51,.1); transform: translateY(-3px); }
+  .project-thumb {
+    height: 120px;
+    background: linear-gradient(120deg, var(--accent-soft), #dbe7ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+  }
+  .project-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .project-body h3 { font-size: 1.02rem; margin-bottom: 8px; }
+  .project-body p { color: var(--muted); font-size: .9rem; flex: 1; }
+  .project-body .tags { margin-top: 14px; }
+  .placeholder-note {
+    background: #fff8e6; border: 1px dashed #e8c268;
+    color: #8a6d1f; font-size: .85rem;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 24px;
+  }
+
+  /* ---- Formation ---- */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--border);
+  }
+  .tl-item { position: relative; padding-bottom: 28px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--accent-soft);
+  }
+  .tl-item .date { font-size: .8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .tl-item h3 { font-size: 1.02rem; margin: 4px 0; }
+  .tl-item p { color: var(--muted); font-size: .9rem; }
+
+  /* ---- Contact ---- */
+  .contact-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 40px;
+    text-align: center; max-width: 560px; margin: 0 auto;
+  }
+  .contact-card h2 { font-size: 1.5rem; margin-bottom: 10px; }
+  .contact-card p { color: var(--muted); margin-bottom: 26px; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0; text-align: center;
+    color: var(--muted); font-size: .85rem;
+  }
+
+  /* ---- Animations d'apparition ---- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">Yann<span>.Sitcheu</span></a>
+    <div class="nav-links">
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="badge">🟢 Disponible — à la recherche d'opportunités</span>
+    <h1>Bonjour, je suis <em>Yann Sitcheu</em>.<br>Réseaux · Systèmes · Virtualisation.</h1>
+    <p class="sub">
+      Étudiant en dernière année d'Informatique des systèmes (option Sécurité des systèmes),
+      j'ai conçu et sécurisé une infrastructure réseau d'entreprise complète (VLAN, pare-feu,
+      supervision) dans le cadre de mon TFE. Je cherche un emploi, un stage ou une alternance
+      en administration réseaux &amp; systèmes ou en sécurité.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Me contacter</a>
+      <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="apropos">
+  <div class="container reveal">
+    <div class="accent-line"></div>
+    <h2 class="section-title">À propos</h2>
+    <p class="section-sub">Qui je suis, en quelques mots.</p>
+    <div class="about-grid">
+      <div>
+        <p>
+          Étudiant en informatique, rigoureux et méthodique, je me spécialise dans
+          l'administration réseaux et systèmes. Mon travail de fin d'études m'a permis de
+          transformer un réseau d'entreprise plat et instable en une infrastructure segmentée,
+          sécurisée, redondée et supervisée — en production, sans interruption de service.
+        </p>
+        <p style="margin-top:12px;">
+          À l'aise autant sous Linux que Windows, je maîtrise également la virtualisation
+          (Proxmox, VMware, VirtualBox) et le développement orienté objet en Java.
+          Je recherche une opportunité (emploi, stage ou alternance) pour mettre ces
+          compétences au service d'une équipe IT.
+        </p>
+      </div>
+      <ul class="fact-list">
+        <li><span class="ico">📍</span> <span>Localisation : Bruxelles, Belgique</span></li>
+        <li><span class="ico">🎓</span> <span>Dernière année en Informatique des systèmes, option Sécurité des systèmes</span></li>
+        <li><span class="ico">💼</span> <span>Recherche : emploi, stage ou alternance en réseaux / systèmes / support IT</span></li>
+        <li><span class="ico">🗣️</span> <span>Langues : français (courant), anglais (intermédiaire)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="container reveal">
+    <div class="accent-line"></div>
+    <h2 class="section-title">Compétences</h2>
+    <p class="section-sub">Les technologies et outils avec lesquels je travaille.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>🌐 Réseaux</h3>
+        <div class="tags">
+          <span class="tag">MikroTik / RouterOS</span><span class="tag">VLAN &amp; 802.1Q</span>
+          <span class="tag">Wi-Fi CAPsMAN</span><span class="tag">DHCP / DNS / NAT</span>
+          <span class="tag">Pare-feu à états</span><span class="tag">Filtrage MAC (NAC)</span>
+          <span class="tag">Failover WAN</span><span class="tag">Switches TP-Link</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🖥️ Systèmes &amp; Virtualisation</h3>
+        <div class="tags">
+          <span class="tag">Linux</span><span class="tag">Windows</span>
+          <span class="tag">Proxmox</span><span class="tag">VMware</span>
+          <span class="tag">VirtualBox</span><span class="tag">Création &amp; gestion de VM</span>
+          <span class="tag">Sauvegardes 3-2-1</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>📡 Supervision &amp; Sécurité</h3>
+        <div class="tags">
+          <span class="tag">Zabbix</span><span class="tag">Grafana</span>
+          <span class="tag">Alertes Slack</span><span class="tag">Durcissement réseau</span>
+          <span class="tag">Audit pare-feu</span><span class="tag">Documentation technique</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>💻 Développement</h3>
+        <div class="tags">
+          <span class="tag">Java (POO)</span><span class="tag">UML</span>
+          <span class="tag">Analyse des besoins</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🤝 Soft skills</h3>
+        <div class="tags">
+          <span class="tag">Rigueur</span><span class="tag">Travail d'équipe</span>
+          <span class="tag">Autonomie</span><span class="tag">Méthode &amp; documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projets">
+  <div class="container reveal">
+    <div class="accent-line"></div>
+    <h2 class="section-title">Projets</h2>
+    <p class="section-sub">Ce que j'ai construit — la meilleure preuve de ce que je sais faire.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb">🌐</div>
+        <div class="project-body">
+          <h3>Refonte d'une infrastructure réseau d'entreprise (TFE)</h3>
+          <p>
+            Transformation d'un réseau plat, instable et non documenté en infrastructure
+            segmentée, sécurisée et redondée pour une ferme de 15 imprimantes 3D (Oupah SPRL) —
+            sans interrompre la production. Segmentation VLAN, Wi-Fi centralisé CAPsMAN,
+            pare-feu « liste blanche », filtrage MAC, failover WAN Orange/Starlink et
+            supervision Zabbix/Grafana avec alertes Slack.
+          </p>
+          <div class="tags">
+            <span class="tag">MikroTik</span><span class="tag">VLAN</span>
+            <span class="tag">Pare-feu</span><span class="tag">Zabbix</span><span class="tag">Grafana</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">📦</div>
+        <div class="project-body">
+          <h3>Application Java de gestion d'entrepôt</h3>
+          <p>
+            Système de gestion de dépôt logistique développé en équipe de trois :
+            gestion des palettes, des emplacements, des mouvements (entrées, sorties,
+            déplacements), traçabilité complète et inventaire. Conception UML et
+            programmation orientée objet.
+          </p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">POO</span>
+            <span class="tag">UML</span><span class="tag">Travail d'équipe</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🖥️</div>
+        <div class="project-body">
+          <h3>Administration système &amp; virtualisation</h3>
+          <p>
+            Création et gestion de machines virtuelles Linux et Windows avec
+            l'hyperviseur Proxmox, ainsi que sur VMware et VirtualBox : déploiement,
+            configuration, administration des systèmes et bonnes pratiques de sauvegarde.
+          </p>
+          <div class="tags">
+            <span class="tag">Proxmox</span><span class="tag">VMware</span>
+            <span class="tag">Linux</span><span class="tag">Windows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="container reveal">
+    <div class="accent-line"></div>
+    <h2 class="section-title">Formation</h2>
+    <p class="section-sub">Mon parcours académique.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="date">Diplôme attendu — septembre 2026</div>
+        <h3>Informatique des systèmes, option Sécurité des systèmes</h3>
+        <p>EAFC Uccle, Bruxelles — TFE réalisé en entreprise chez Oupah SPRL : conception et sécurisation d'une infrastructure réseau complète.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="container reveal">
+    <div class="contact-card">
+      <h2>Travaillons ensemble 👋</h2>
+      <p>Un poste, un stage, une alternance ou simplement échanger ? Écris-moi, je réponds rapidement.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:yannsitcheu01@gmail.com">✉️ yannsitcheu01@gmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/oblack917" target="_blank" rel="noopener">🐙 GitHub — oblack917</a>
+        <!-- Bouton LinkedIn à réactiver dès que le compte est créé :
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener">💼 LinkedIn</a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yann Sitcheu — Fait avec soin. Aucun cookie, aucun traqueur. 🔒
+</footer>
+
+<script>
+  // Animation d'apparition au scroll (léger, sans bibliothèque externe)
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
