@@ -439,6 +439,38 @@
 
       <div class="proj">
         <div class="proj-head" onclick="toggleProj(this)">
+          <div class="proj-ico">🚇</div>
+          <div>
+            <h3>Auto-hébergement sécurisé de ce portfolio</h3>
+            <div class="mini">Lab personnel · VPS Debian 12 derrière NAT · Cloudflare Tunnel · 2026</div>
+          </div>
+          <span class="chev">▼</span>
+        </div>
+        <div class="proj-body"><div class="proj-inner">
+          <p>
+            Ce site est hébergé sur mon propre VPS Debian, situé derrière un NAT sans port entrant
+            disponible, et exposé sur Internet via un tunnel Cloudflare Zero Trust — la page que
+            vous lisez sort de cette infrastructure.
+          </p>
+          <ul>
+            <li>Exposition sans aucun port entrant : tunnel sortant chiffré (QUIC) vers l'edge Cloudflare, HTTPS automatique</li>
+            <li>Nom de domaine yannsitcheu.be : délégation DNS registrar (OVH) → Cloudflare</li>
+            <li>Durcissement mesuré : UFW en deny par défaut, fail2ban, sshd durci, mises à jour automatiques — hardening index Lynis 65 → 68</li>
+            <li>Déploiement GitOps pull : chaque commit GitHub est mis en production automatiquement en moins de 5 minutes</li>
+            <li>Documentation complète des choix d'architecture et du troubleshooting</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Debian</span><span class="tag">Cloudflare Tunnel</span><span class="tag">nginx</span>
+            <span class="tag">UFW</span><span class="tag">fail2ban</span><span class="tag">GitOps</span>
+          </div>
+          <div class="tags" style="margin-top:12px">
+            <a class="tag" style="text-decoration:none" href="https://github.com/oblack917/vps-lab" target="_blank" rel="noopener">📚 Voir la documentation complète →</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head" onclick="toggleProj(this)">
           <div class="proj-ico">📦</div>
           <div>
             <h3>Application Java de gestion d'entrepôt</h3>
@@ -505,7 +537,7 @@
       <div class="tl-item">
         <div class="date">Diplôme attendu — septembre 2026</div>
         <h3>Informatique des systèmes, option Sécurité des systèmes</h3>
-        <p>EAFC Uccle, namur — dernière année. TFE réalisé en entreprise chez Oupah SPRL :
+        <p>EAFC Uccle, Bruxelles — dernière année. TFE réalisé en entreprise chez Oupah SPRL :
         conception et sécurisation d'une infrastructure réseau complète.</p>
       </div>
     </div>
